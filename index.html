@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8e7e6">
+<title>For My Dimple ♡</title>
+<style>
+:root{--pink:#f7e5e5;--rose:#a95770;--ink:#704451;--cream:#fff8f3}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:radial-gradient(circle at 20% 10%,#fff7f1,#f4dddd 55%,#e9c9cc);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+body{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:16px 12px 76px;overflow-x:hidden}
+#app{width:min(100%,760px);display:flex;flex-direction:column;align-items:center;gap:13px}
+.scene{width:100%;display:none;animation:fade .55s ease both}
+.scene.active{display:flex;justify-content:center;align-items:center}
+@keyframes fade{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.visual{width:100%;height:auto;max-height:calc(100svh - 150px);object-fit:contain;border-radius:8px;box-shadow:0 16px 42px #653c4630;display:block}
+.collage-wrap{position:relative;width:100%}
+.collage-wrap:after{content:"";position:absolute;inset:0;border:1px solid #ffffff80;border-radius:8px;pointer-events:none}
+.hint{font-size:13px;color:#986a75;text-align:center;letter-spacing:.04em}
+.tap{border:1px solid #d8a5ae;background:#fff8f3;color:#95566b;padding:12px 23px;border-radius:999px;font:14px Georgia;box-shadow:0 5px 15px #80505a20;cursor:pointer}
+.tap:active{transform:scale(.98)}
+.envelope-scene{position:relative;width:100%;cursor:pointer}
+.envelope-scene img{width:100%;max-height:calc(100svh - 150px);object-fit:contain;display:block;border-radius:8px;box-shadow:0 16px 42px #653c4630}
+.envelope-scene.opening img{animation:openEnvelope .8s ease both}
+@keyframes openEnvelope{0%{transform:scale(1);filter:brightness(1)}45%{transform:scale(1.035);filter:brightness(1.08)}100%{transform:scale(.96);opacity:.2}}
+.book-scene{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.book-img{width:100%;max-height:calc(100svh - 180px);object-fit:contain;border-radius:8px;box-shadow:0 15px 38px #653c4630}
+.letter{width:100%;max-width:650px;min-height:min(70svh,680px);padding:30px 26px 45px;position:relative;background:linear-gradient(135deg,#fffaf5,#fbe9e9);border:1px solid #d7a8ae;box-shadow:0 15px 40px #70445125;border-radius:8px;overflow:hidden}
+.letter:before{content:"";position:absolute;inset:10px;border:1px solid #dfb9bd;pointer-events:none}
+.letter:after{content:"🌷  ❀  🌸  ❀  🌷";display:block;text-align:center;color:#b9788b;letter-spacing:5px;font-size:19px;margin:0 0 15px}
+.letter h2{text-align:center;color:#a6536e;font-style:italic;font-weight:normal;font-size:23px;margin:0 0 18px}
+.letter-content{font-size:15px;line-height:1.85;white-space:pre-line;color:#60444d}
+.letter-content p{margin:0 0 13px}
+.letter-footer{text-align:center;color:#a6536e;font-style:italic;margin-top:20px;font-size:17px}
+.nav{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.nav button,.music button{border:1px solid #d7a5ad;background:#fff8f4;color:#91536a;padding:10px 17px;border-radius:999px;font:13px Georgia;cursor:pointer}
+.nav button:disabled{opacity:.35;cursor:default}
+#pageLabel{font-size:12px;color:#986a75;letter-spacing:.08em}
+.music{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:#fff8f0eF;border:1px solid #e0bdc1;border-radius:999px;padding:7px 10px;box-shadow:0 5px 20px #70445120;z-index:5;white-space:nowrap}
+.music span{font:12px Georgia;color:#895967}
+.music button{padding:8px 13px}
+@media(max-width:480px){body{padding:10px 9px 75px}.letter{padding:24px 19px 42px;min-height:68svh}.letter-content{font-size:14px;line-height:1.78}.visual,.envelope-scene img{max-height:calc(100svh - 135px)}}
+</style>
+</head>
+<body>
+<main id="app">
+  <!-- 1: The exact collage supplied by you -->
+  <section class="scene active" id="collageScene" aria-label="Our photo collage">
+    <div class="collage-wrap">
+      <img class="visual" src="assets/photo-collage.png" alt="Our scrapbook photo collage">
+    </div>
+  </section>
+
+  <!-- 2: The exact envelope image supplied by you -->
+  <section class="scene" id="envelopeScene" aria-label="A letter for you">
+    <div class="envelope-scene" id="envelopeTap" role="button" tabindex="0" aria-label="Tap to open the envelope">
+      <img src="assets/envelope.jpg" alt="A blush pink sealed envelope">
+    </div>
+  </section>
+
+  <!-- 3: The exact floral scrapbook spread supplied by you -->
+  <section class="scene" id="floralScene" aria-label="Floral scrapbook opening">
+    <div class="book-scene">
+      <img class="book-img" src="assets/floral-spread.jpg" alt="The pink floral scrapbook spread">
+    </div>
+  </section>
+
+  <!-- 4: The complete letter, split into readable pages -->
+  <section class="scene" id="letterScene" aria-label="The love letter">
+    <article class="letter">
+      <h2 id="letterHeading">Mera babyyyy, mera bachcha!</h2>
+      <div class="letter-content" id="letterText"></div>
+      <div class="letter-footer" id="letterFooter"></div>
+    </article>
+    <div class="nav">
+      <button id="prevPage" type="button">← Previous page</button>
+      <span id="pageLabel">LETTER · 1 / 4</span>
+      <button id="nextPage" type="button">Next page →</button>
+    </div>
+  </section>
+  <div class="hint" id="sceneHint">Our little memories ♡</div>
+</main>
+
+<div class="music">
+  <span>♪ Our song</span>
+  <button id="musicToggle" type="button">Play ♫</button>
+</div>
+<audio id="song" src="assets/song-from-your-video.mp3" loop preload="auto"></audio>
+
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ const scenes=['collageScene','envelopeScene','floralScene','letterScene'];
+ let scene=0, page=0;
+ const letters=[
+  {
+   title:'Mera babyyyy, mera bachcha!',
+   text:`Areeeeeeeeeeeeee meri sabse pyaariiiii si babyyyyyyyy 🥺❤️
+
+Mera babyy mera bachcha mera cutuuuuu 😘🤗🫂
+
+Pata hai baby, abhi kitne din ho gaye naaaaa. Bahuuuuutttt din ho gye aapke dudu ne aapke liye koi aisa pyara sa Good Morning scrapbook nahi banaya. 🥺❤️ Lekin koi baat nahiiii meri jaan, ab aapka duduuu wapas aa gaya hai apni bubuuu ke liye naye naye scrapbook lekarrrrr 😭💗
+
+Maine aapse vada kiya tha na babyyyy ki me hamesha aapke sath rahunga aur aapko roz ek pyara sa Good Morning wish bhejunga. Toh meri jaan, ab se aapko roz naye naye styles me Good Morning scrapbooks milte rahenge. Kabhi cute sa, kabhi aesthetic, kabhi vintage aur kabhi ekdum alag style me 😚🌷❤️
+
+Aur baby, ab aapko tension lene ki bilkul bhi zarurat nahiiii hai. Aapka duduuu ab se aapke liye roz kuch na kuch naya lekar aayega. Good Morning scrapbook edits, stories, ASMR aur bhi bahuuuuut saari cheezein aayengi meri jaan 🥹❤️`,
+   footer:'With love, your Duduuu 🍎'
+  },
+  {
+   title:'Our little plans ♡',
+   text:`Achhaaaaa, ASMR se yaad aaya babyyyyyy 🫠 Aapke ASMR wale ka kya huaaaaa? Aur woh baaki saari cheezein bhi karni hai hume. Itna kuch pending hai humaraaaaa 🤭❤️
+
+Aur haannnn meri jaan, hamari THIRD ANNIVERSARY bhi toh aane wali hai 10 ko 🥹💗 Uske liye bhi kuch plan kiya hai mene. Lekin abhi nahi bataunga babyyyyyy, woh surprise hai aapke liye.🤭❤️ Aapko jab bataunga na toh dekhna kitnaaa achha lagega. mene uske liye bhi bahuuuuut kuch socha hai meri princessssss🫂💕
+
+Lekin baby, in sab baaton se pehle aaj mujhe aapse ek baat kehni hai. 🥺
+
+Meri jaan, past few days se aapka duduuu thoda sa change ho gaya tha na. Pata nhi mujhe kya ho gya tha, me pehle jaisa behave nhi kar raha tha. Aur shayad meri wajah se aapko bahut sad lonely feel karna pada, bahut hurt bhi hui aap.
+
+I'm really really SORRYYYY mera babyyyy😭❤️
+
+Ab dekhna baby, aapka duduuu phir se pehle jaisa ho jayega. Ekdum mast, ekdum pyaara sa, aapko tang karne wala, aapse dher saari baatein karne wala aur apni bubuuu ko bahuuuuut sara pyaar karne wala😘🫂🤗`,
+   footer:'Our little world ♡'
+  },
+  {
+   title:'Dil se ek baat, meri jaan...',
+   text:`Waise toh baby, pyaar toh abhi bhi bahuuuuut karta hai aapse, kabhi kam nahi hua aur na hi kabhi hoga. Bas shayad aapka dudu dikha nhi paa rha tha. Lekin ab aapka dudu chahta hoon ki aapko mere pyaar ka ehsaas sirf meri baaton se nahi, balki mere actions se bhi ho. Aapki khushi ke liye aapka duduuu bahut kuch karna chahta hai meri jaan. 🥺❤️
+
+Aur baby kash me aapko bata pata ki ye sab likhte time me kitna emotional ho rha hu Pta nhi kyu, lekin bahut kuch yaad aa raha hai mujhe. mene aapko kitna hurt kiya hai, kabhi kabhi toh aapko kitna akela feel karwa diya jab aapko meri sabse zyada zarurat thi🥺
+
+Pta hai baby, mujhe khud bahut bura lagta hai jab me sochta hoon ki jab meri bubuuu ko apne duduuu ki jarurat hoti hai, tabhi me uske paas nahi hota. Dudu ko bhi bahut gussa aata hai khud par, udaas ho jaata hai aur kabhi kabhi akele me rota bhi hai. 🥺❤️
+
+Kal ki hi baat dekh lijiye baby, raat ki baat jab aapko dudu ki bahut jarurat thi toh dudu aapke nhi tha jabki dudu ko aapke paas hona chahiye thaa.🥺
+
+I'm sooooo sorry meri jaan, apne is duduuu ko maaf kar dena pleaseeeee! 😭🫂❤️`,
+   footer:'A letter from my heart ♡'
+  },
+  {
+   title:'Good Morning, my love ☀️',
+   text:`aur ha are ye letter me Good Morning bolne ke liye likha tha 🥲 aapka dudu bhi thoda sa pgl hai 🫠
+
+meri Morning SuNsHiNe 💐 Meri Night Moonlight 🌙 My Cindrella 🤗 Meri cutest baby girl 💕 sleepyqueen 💤 Meraa Bacha 🥺 meraaa AdOrAbLe Kuchupuchu 🤭 My soulmate ♥️ My love of life 🫵 🤗🧿 Meri Gorgeous Amazing Outstanding Girlfriend 🤗 😘 🫂 Meri Vaishnavi ❤️
+
+A VERY BLESSFUL AMAZING Morning Full Of Joy Happiness 😊 Precious Moments CuTeSt Memories 🥰 Adorable Gorgeous Beautiful Morning To My Morning SuNsHiNe My ONLY Reason of happiness 😊 😘😘🫵
+
+Meri Vaishnavi Meri Gungun Gorgeous Girlfriend Dimplee 💋 💋 😘 Bubuuu 💖 🫶 🫂 💐 🧿
+
+aaur ha babyy jab tak aap ye moorning scrapbook padhoge tab tak shayd me clg ke liye nikl chuka houng toh bus aap apna mere aane dhyaan rakhiyega, time se Breakfast kar lijiyega, aur Lunch kr lijiyega aur no overthinking only vibhu thinking karna 🤭🤭 aur padhai bhi kar lijiyega thodi si aur aram pura kariyega aur editing bhi kar lijiyega thodi si 🥲 aur ha Snap bhej dijyega Taki mera din bhi ach ho jye meri Jaan. 🥹🧿❤️
+
+I LOVEEEEEEEE YOUUUUUUU SOOOOO MUCHHHHH MERA BABYYYY, MERA BACCHAAAA, MERA CUTUUUUU! 😭❤️💋
+
+Aapka duduuu hamesha aapse bahuuuuut saara pyaar karta hai aur karta rhega. Aur ab dekhna, naye naye scrapbook, cute cute surprises aur bahut saari pyaari pyaari memories humara wait kar rahi hain! 🥹💗
+
+Forever and Always,
+Aapka Duduuuuuu 🍎❤️
+
+Ek bahuuuuuttttt bada sa huggggg meri bubuuu ke liyeeeee! 🫂😘💗`,
+   footer:'The end · But not our story ♡'
+  }
+ ];
+ function showScene(i){
+   scene=Math.max(0,Math.min(scenes.length-1,i));
+   scenes.forEach((id,n)=>$(id).classList.toggle('active',n===scene));
+   $('sceneHint').textContent=['Our little memories ♡','A little surprise for you ♡','A book full of love ♡','Turn each page slowly ♡'][scene];
+   if(scene===3)renderLetter();
+ }
+ function renderLetter(){
+   const p=letters[page];
+   $('letterHeading').textContent=p.title;
+   $('letterText').textContent=p.text;
+   $('letterFooter').textContent=p.footer;
+   $('pageLabel').textContent=`LETTER · ${page+1} / ${letters.length}`;
+   $('prevPage').disabled=page===0;
+   $('nextPage').disabled=page===letters.length-1;
+ }
+ function attemptMusic(){
+   const a=$('song');
+   a.play().then(()=>{$('musicToggle').textContent='Pause ♫'}).catch(()=>{$('musicToggle').textContent='Play ♫'});
+ }
+ $('musicToggle').addEventListener('click',()=>{
+   const a=$('song');
+   if(a.paused)attemptMusic();else{a.pause();$('musicToggle').textContent='Play ♫'}
+ });
+ $('envelopeTap').addEventListener('click',()=>{
+   $('envelopeTap').classList.add('opening');
+   attemptMusic();
+   setTimeout(()=>showScene(2),650);
+ });
+ $('envelopeTap').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('envelopeTap').click()}});
+ $('prevPage').addEventListener('click',()=>{if(page>0){page--;renderLetter()}});
+ $('nextPage').addEventListener('click',()=>{if(page<letters.length-1){page++;renderLetter()}});
+ $('collageScene').addEventListener('click',()=>{attemptMusic();showScene(1)});
+ $('floralScene').addEventListener('click',()=>{page=0;showScene(3)});
+ let sx=0;
+ document.addEventListener('touchstart',e=>sx=e.changedTouches[0].clientX,{passive:true});
+ document.addEventListener('touchend',e=>{
+   const dx=e.changedTouches[0].clientX-sx;
+   if(Math.abs(dx)<55)return;
+   if(scene===3){if(dx<0&&page<letters.length-1){page++;renderLetter()}else if(dx>0&&page>0){page--;renderLetter()}}
+   else if(dx<0&&scene<3){showScene(scene+1)}
+   else if(dx>0&&scene>0){showScene(scene-1)}
+ },{passive:true});
+ // Try autoplay; if browser blocks it, the first tap starts playback.
+ attemptMusic();
+})();
+</script>
+</body>
+</html>
